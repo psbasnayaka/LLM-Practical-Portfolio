@@ -1,0 +1,194 @@
+{
+  "name": "Lab 6 Part E - AI Agent with Ollama & Google Calendar",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "c1a01e11-1111-4111-8111-111111111111",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "lab6-part-e-chat"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful Google Calendar AI Agent running on a local Ollama model (Timezone: Asia/Colombo, +05:30).\n- Use 'Get many events in Google Calendar' when the user asks to check their schedule or upcoming events.\n- Use 'Create an event in Google Calendar' when the user asks to create or schedule an event. Always pass ISO 8601 timestamps with +05:30 offset (e.g. 2026-11-09T10:00:00+05:30)."
+        }
+      },
+      "id": "c1a01e11-2222-4222-8222-222222222222",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "c1a01e11-3333-4333-8333-333333333333",
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        400,
+        520
+      ],
+      "credentials": {
+        "ollamaApi": {
+          "id": "local-ollama",
+          "name": "Ollama account (http://host.docker.internal:11434)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "c1a01e11-4444-4444-8444-444444444444",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to retrieve events from the user's Google Calendar for a specified date or date range. Use it whenever the user asks about upcoming events or today's schedule.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list",
+          "cachedResultName": "Primary Calendar"
+        },
+        "limit": 50,
+        "options": {
+          "timeMin": "={{ $now }}",
+          "timeMax": "={{ $now.plus({ week: 1 }) }}",
+          "singleEvents": true
+        }
+      },
+      "id": "c1a01e11-5555-4555-8555-555555555555",
+      "name": "Get many events in Google Calendar",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.2,
+      "position": [
+        740,
+        520
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "google-calendar-oauth",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new event in the user's Google Calendar. Use this tool when the user requests a new event with a summary, start time, and end time.",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list",
+          "cachedResultName": "Primary Calendar"
+        },
+        "start": "={{ $fromAI('Start', '2026-11-09T10:00:00+05:30', 'string') }}",
+        "end": "={{ $fromAI('End', '2026-11-09T11:00:00+05:30', 'string') }}",
+        "additionalFields": {
+          "summary": "={{ $fromAI('Summary', 'Event title/summary', 'string') }}"
+        }
+      },
+      "id": "c1a01e11-6666-4666-8666-666666666666",
+      "name": "Create an event in Google Calendar",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.2,
+      "position": [
+        920,
+        520
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "google-calendar-oauth",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Asia/Colombo"
+  }
+}

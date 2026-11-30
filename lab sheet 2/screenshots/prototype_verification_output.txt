@@ -1,0 +1,15 @@
+=== PocketPulse AI (Group 8: The Budget-Challenged Student) Verification Log ===
+Monthly Allowance: Rs. 25,000 | Days Remaining: 12 | Micro-Leak Threshold: Rs. 500
+Total Spent: Rs. 9,790 (39% Used) | Remaining Balance: Rs. 15,210
+Daily Safe-to-Spend: Rs. 1,268 / day (Status: On track for month-end)
+
+[Natural Language Smart Log Test]
+Input: "spent 350 on iced coffee and 120 on printing"
+Parsed Item 1: Iced Coffee -> Rs. 350 -> Category: Coffee/Snacks [Micro-Leak < Rs. 500]
+Parsed Item 2: Printing    -> Rs. 120 -> Category: Printing/Study [Micro-Leak < Rs. 500]
+Toast Output: "AI Logged: Iced Coffee (Rs. 350) + Printing (Rs. 120)"
+
+[Invisible Micro-Leak Detector]
+Detected 9 micro-purchases under Rs. 500 totaling Rs. 2,690 (27% of total spend).
+Alert Triggered: Micro-Spend Leak Alert (>20% threshold exceeded)
+AI Coach Output: "Invisible Leak Detected: 9 small purchases under Rs. 500 total Rs. 2,690 (27% of spend). Skipping 1 daily snack saves Rs. 4,200 by month-end."

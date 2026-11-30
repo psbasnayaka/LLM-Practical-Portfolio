@@ -1,0 +1,297 @@
+{
+  "name": "Lab 6 Final Exercise - Intelligent University Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "e2b02f22-1111-4111-8111-111111111111",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        280
+      ],
+      "webhookId": "university-assistant-chat"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an Intelligent University Assistant for university staff and students (Timezone: Asia/Colombo, +05:30).\nYou have access to the following capabilities:\n1. Retrieve university information using the RAG Knowledge Base tool.\n2. Check Google Calendar for available times.\n3. Create calendar events after confirming/approving with the user.\n4. Read and update student records in Google Sheets.\n5. Generate official documents using Google Docs.\n6. Send notifications through Gmail.\nAlways select the appropriate tool and respond clearly."
+        }
+      },
+      "id": "e2b02f22-2222-4222-8222-222222222222",
+      "name": "University AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        520,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "e2b02f22-3333-4333-8333-333333333333",
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        240,
+        540
+      ],
+      "credentials": {
+        "ollamaApi": {
+          "id": "local-ollama",
+          "name": "Ollama account (http://host.docker.internal:11434)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "e2b02f22-4444-4444-8444-444444444444",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        380,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "name": "retrieve_university_rag_info",
+        "description": "Retrieves university information, degree subjects, regulations, and academic policies from the university knowledge base (RAG).",
+        "jsCode": "const q = (query || '').toLowerCase();\nif (q.includes('computer science') || q.includes('subject') || q.includes('module')) {\n  return 'Handbook p.13 - BSc Computer Science Core Modules: MA301.3 Advanced Mathematics for Computing, CS303.3 Computational Theory, PUSL 3205 Large Language Models and Generative AI.';\n}\nif (q.includes('attendance') || q.includes('exam') || q.includes('policy')) {\n  return 'University Academic Policy: Minimum 80% attendance is required for exam eligibility. Passing mark is 50%.';\n}\nreturn 'University Handbook Info: Office hours are 08:30-16:30 Mon-Fri. Contact registry@university.edu for transcripts.';"
+      },
+      "id": "e2b02f22-5555-4555-8555-555555555555",
+      "name": "RAG University Knowledge Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Check Google Calendar for existing events and available times.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "limit": 50,
+        "options": {
+          "timeMin": "={{ $now }}",
+          "timeMax": "={{ $now.plus({ week: 1 }) }}",
+          "singleEvents": true
+        }
+      },
+      "id": "e2b02f22-6666-4666-8666-666666666666",
+      "name": "Check Google Calendar",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a calendar event after user approval.",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "start": "={{ $fromAI('Start', 'ISO 8601 start time with +05:30', 'string') }}",
+        "end": "={{ $fromAI('End', 'ISO 8601 end time with +05:30', 'string') }}",
+        "additionalFields": {
+          "summary": "={{ $fromAI('Summary', 'Event summary', 'string') }}"
+        }
+      },
+      "id": "e2b02f22-7777-4777-8777-777777777777",
+      "name": "Create Calendar Event",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Read or update student records (Student ID, Name, Degree, GPA, Attendance) in Google Sheets.",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "student_records_sheet_id",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        }
+      },
+      "id": "e2b02f22-8888-4888-8888-888888888888",
+      "name": "Google Sheets Student Records",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        940,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Generate a new university document or letter in Google Docs.",
+        "operation": "create",
+        "title": "={{ $fromAI('Title', 'Document Title', 'string') }}"
+      },
+      "id": "e2b02f22-9999-4999-8999-999999999999",
+      "name": "Generate Google Doc",
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Send an email notification to a student or staff member through Gmail.",
+        "sendTo": "={{ $fromAI('RecipientEmail', 'Recipient email address', 'string') }}",
+        "subject": "={{ $fromAI('Subject', 'Email subject line', 'string') }}",
+        "message": "={{ $fromAI('Message', 'Email body content', 'string') }}"
+      },
+      "id": "e2b02f22-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "name": "Send Gmail Notification",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1220,
+        540
+      ]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RAG University Knowledge Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Calendar Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Student Records": {
+      "ai_tool": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Google Doc": {
+      "ai_tool": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Gmail Notification": {
+      "ai_tool": [
+        [
+          {
+            "node": "University AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Asia/Colombo"
+  }
+}

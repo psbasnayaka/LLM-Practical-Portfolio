@@ -1,0 +1,286 @@
+=== Cell 1 (import os) ===
+All libraries imported and configured successfully.
+
+
+=== Cell 3 (DATASET_URL = "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip") ===
+Archive already exists at data\sentiment_labelled_sentences.zip
+Extracted files into 'data/'
+Loaded amazon_cells_labelled.txt  -> 1000 rows
+Loaded imdb_labelled.txt          -> 1000 rows
+Loaded yelp_labelled.txt          -> 1000 rows
+
+--- Combined Dataset Summary ---
+Dataset Shape: 3000 rows, 3 columns
+
+Missing Values per Column:
+sentence    0
+label       0
+source      0
+dtype: int64
+
+Class Distribution (0 = Negative, 1 = Positive):
+
+
+=== Cell 3 (DATASET_URL = "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip") ===
+              Count  Percentage (%)
+label                              
+Negative (0)   1500            50.0
+Positive (1)   1500            50.0
+
+=== Cell 3 (DATASET_URL = "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip") ===
+
+Distribution by Source and Label:
+
+
+=== Cell 3 (DATASET_URL = "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip") ===
+label      0     1   All
+source                  
+amazon   500   500  1000
+imdb     500   500  1000
+yelp     500   500  1000
+All     1500  1500  3000
+
+=== Cell 3 (DATASET_URL = "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip") ===
+                                                                             sentence  \
+0  So there is no way for me to plug it in here in the US unless I go by a converter.   
+1                                                         Good case, Excellent value.   
+2                                                              Great for the jawbone.   
+3     Tied to charger for conversations lasting more than 45 minutes.MAJOR PROBLEMS!!   
+4                                                                   The mic is great.   
+
+   label  source  
+0      0  amazon  
+1      1  amazon  
+2      1  amazon  
+3      0  amazon  
+4      1  amazon  
+
+=== Cell 5 (def preprocess_text(text: str) -> str:) ===
+Side-by-Side Comparison of 10 Original Sentences vs. Preprocessed (clean_text):
+
+
+=== Cell 5 (def preprocess_text(text: str) -> str:) ===
+   source  label  \
+0    imdb      0   
+1    imdb      1   
+2    imdb      1   
+3  amazon      1   
+4    yelp      0   
+5    imdb      0   
+6    imdb      1   
+7    yelp      1   
+8  amazon      1   
+9    yelp      1   
+
+                                                                                                                  sentence  \
+0                                                                                                    Avoid at ALL costs!     
+1  Garbo, who showed right off the bat that her talents could carry over from the silent era (I wanted to see some of h...   
+2                                                You will leave the theater wanting to go out and dance under the stars.     
+3                                                                                O my gosh the best phone I have ever had.   
+4                                                                                        I would not recommend this place.   
+5  Then scene where they debated whether or not to sack the trumpeter (who falsely was accused for the murder) is pure ...   
+6                                                                                              Her role was played well.     
+7                                                                                                  Nice, spicy and tender.   
+8                                                                                      Plantronics Bluetooth Excelent Buy.   
+9                            As for the service: I'm a fan, because it's quick and you're being served by some nice folks.   
+
+                                                                                                                clean_text  
+0                                                                                                       avoid at all costs  
+1  garbo who showed right off the bat that her talents could carry over from the silent era i wanted to see some of her...  
+2                                                   you will leave the theater wanting to go out and dance under the stars  
+3                                                                                 o my gosh the best phone i have ever had  
+4                                                                                         i would not recommend this place  
+5  then scene where they debated whether or not to sack the trumpeter who falsely was accused for the murder is pure ho...  
+6                                                                                                 her role was played well  
+7                                                                                                    nice spicy and tender  
+8                                                                                       plantronics bluetooth excelent buy  
+9                               as for the service i m a fan because it s quick and you re being served by some nice folks  
+
+=== Cell 7 (print("=== 5 Positive Review Examples (label = 1) ===")) ===
+=== 5 Positive Review Examples (label = 1) ===
+
+
+=== Cell 7 (print("=== 5 Positive Review Examples (label = 1) ===")) ===
+   source                                     sentence  \
+0  amazon                  Good case, Excellent value.   
+1  amazon                       Great for the jawbone.   
+2  amazon                            The mic is great.   
+3  amazon  If you are Razr owner...you must have this!   
+4  amazon              And the sound quality is great.   
+
+                                 clean_text  
+0                 good case excellent value  
+1                     great for the jawbone  
+2                          the mic is great  
+3  if you are razr owner you must have this  
+4            and the sound quality is great  
+
+=== Cell 7 (print("=== 5 Positive Review Examples (label = 1) ===")) ===
+
+=== 5 Negative Review Examples (label = 0) ===
+
+
+=== Cell 7 (print("=== 5 Positive Review Examples (label = 1) ===")) ===
+   source  \
+0  amazon   
+1  amazon   
+2  amazon   
+3  amazon   
+4  amazon   
+
+                                                                                                          sentence  \
+0                               So there is no way for me to plug it in here in the US unless I go by a converter.   
+1                                  Tied to charger for conversations lasting more than 45 minutes.MAJOR PROBLEMS!!   
+2                                       I have to jiggle the plug to get it to line up right to get decent volume.   
+3  If you have several dozen or several hundred contacts, then imagine the fun of sending each of them one by one.   
+4                                                                              Needless to say, I wasted my money.   
+
+                                                                                                      clean_text  
+0                              so there is no way for me to plug it in here in the us unless i go by a converter  
+1                                     tied to charger for conversations lasting more than minutes major problems  
+2                                      i have to jiggle the plug to get it to line up right to get decent volume  
+3  if you have several dozen or several hundred contacts then imagine the fun of sending each of them one by one  
+4                                                                              needless to say i wasted my money  
+
+=== Cell 8 (# Load English stopwords from NLTK) ===
+<Figure size 1800x600 with 3 Axes>
+
+=== Cell 8 (# Load English stopwords from NLTK) ===
+--- Automated Vocabulary Comparison Summary ---
+1. Shared Domain Nouns/Verbs in Both Top-15 Lists: film, food, good, like, movie, one, phone, place, really, service
+   -> Words like 'movie', 'film', 'phone', 'food', 'place', 'one', and 'time' reflect the three domains (Amazon, IMDb, Yelp).
+2. Top Words Exclusive to Positive Top-15: great (201), well (68), best (63), love (56), excellent (52)
+   -> Positive reviews strongly feature affirmative adjectives and verbs such as 'great', 'good', 'love', 'best', 'well', 'nice', and 'Delicious/excellent'.
+3. Top Words Exclusive to Negative Top-15: bad (100), time (62), would (59), even (48), back (48)
+   -> Negative reviews prominently feature dissatisfaction markers such as 'bad', 'never', 'would', 'back', 'ever', 'waste', 'worst', and 'much'.
+
+
+=== Cell 10 (X = df["clean_text"]) ===
+Training Set Shape : X_train = (2400,), y_train = (2400,)
+Testing Set Shape  : X_test  = (600,),  y_test  = (600,)
+
+Class Balance Across Train and Test Splits:
+
+
+=== Cell 10 (X = df["clean_text"]) ===
+              Train Count  Train %  Test Count  Test %
+label                                                 
+Positive (1)         1200     50.0         300    50.0
+Negative (0)         1200     50.0         300    50.0
+
+=== Cell 12 (# 1. Bag of Words (CountVectorizer)) ===
+=== Bag of Words (CountVectorizer) ===
+Vocabulary Size        : 4,479 unique tokens
+X_train_bow Matrix     : (2400, 4479) (Non-zero elements: 25,128)
+X_test_bow Matrix      : (600, 4479)  (Non-zero elements: 5,677)
+
+=== Bonus: TF-IDF (TfidfVectorizer) ===
+Vocabulary Size        : 4,479 unique tokens
+X_train_tfidf Matrix   : (2400, 4479) (Non-zero elements: 25,128)
+X_test_tfidf Matrix    : (600, 4479)  (Non-zero elements: 5,677)
+
+
+=== Cell 14 (# 1. Logistic Regression on BOW) ===
+All three models trained successfully:
+ 1. Logistic Regression (BOW)
+ 2. LinearSVC / SVM     (BOW)
+ 3. Logistic Regression (TF-IDF)
+
+
+=== Cell 16 (# Generate test set predictions) ===
+====================================================================
+Classification Report: Logistic Regression (BOW)
+====================================================================
+              precision    recall  f1-score   support
+
+Negative (0)     0.8410    0.7933    0.8165       300
+Positive (1)     0.8044    0.8500    0.8266       300
+
+    accuracy                         0.8217       600
+   macro avg     0.8227    0.8217    0.8215       600
+weighted avg     0.8227    0.8217    0.8215       600
+
+====================================================================
+Classification Report: LinearSVC / SVM (BOW)
+====================================================================
+              precision    recall  f1-score   support
+
+Negative (0)     0.8419    0.7633    0.8007       300
+Positive (1)     0.7835    0.8567    0.8185       300
+
+    accuracy                         0.8100       600
+   macro avg     0.8127    0.8100    0.8096       600
+weighted avg     0.8127    0.8100    0.8096       600
+
+====================================================================
+Classification Report: Logistic Regression (TF-IDF)
+====================================================================
+
+
+=== Cell 16 (# Generate test set predictions) ===
+              precision    recall  f1-score   support
+
+Negative (0)     0.8597    0.7967    0.8270       300
+Positive (1)     0.8106    0.8700    0.8392       300
+
+    accuracy                         0.8333       600
+   macro avg     0.8351    0.8333    0.8331       600
+weighted avg     0.8351    0.8333    0.8331       600
+
+=== Summary Comparison Table ===
+
+
+=== Cell 16 (# Generate test set predictions) ===
+                          Model  Accuracy  Precision (Macro)  Recall (Macro)  \
+0     Logistic Regression (BOW)    0.8217             0.8227          0.8217   
+1         LinearSVC / SVM (BOW)    0.8100             0.8127          0.8100   
+2  Logistic Regression (TF-IDF)    0.8333             0.8351          0.8333   
+
+   F1-Score (Macro)  F1-Score (Positive)  
+0            0.8215               0.8266  
+1            0.8096               0.8185  
+2            0.8331               0.8392  
+
+=== Cell 17 (# Plot side-by-side Confusion Matrices for BOW Logistic Regression and BOW SVM) ===
+<Figure size 1300x500 with 2 Axes>
+
+=== Cell 19 (def predict_sentiment(text: str, vectorizer, model) -> str:) ===
+Custom Sentence Sentiment Predictions Across All Models:
+
+
+=== Cell 19 (def predict_sentiment(text: str, vectorizer, model) -> str:) ===
+                            Category  \
+0                     Clear Positive   
+1                     Clear Positive   
+2                     Clear Negative   
+3                     Clear Negative   
+4  Slightly Tricky / Mostly Positive   
+5  Slightly Tricky / Mostly Negative   
+6         Tricky Negation / Positive   
+
+                                                                                     Input Sentence  \
+0              The battery life on this phone is incredible and the sound quality is crystal clear!   
+1      Absolutely delicious food, friendly staff, and a wonderful atmosphere. Will come back again!   
+2  Terrible customer service. The product broke on the first day and was a complete waste of money.   
+3                              The movie plot was painfully slow, boring, and the acting was awful.   
+4     The cinematography was stunning and the actors did well, though the ending felt a bit rushed.   
+5  I wanted to love this restaurant because the decor is nice, but the food was cold and tasteless.   
+6                      Not bad at all, it actually works much better than I expected for the price.   
+
+                                                                                Preprocessed Text  \
+0             the battery life on this phone is incredible and the sound quality is crystal clear   
+1        absolutely delicious food friendly staff and a wonderful atmosphere will come back again   
+2  terrible customer service the product broke on the first day and was a complete waste of money   
+3                               the movie plot was painfully slow boring and the acting was awful   
+4     the cinematography was stunning and the actors did well though the ending felt a bit rushed   
+5  i wanted to love this restaurant because the decor is nice but the food was cold and tasteless   
+6                      not bad at all it actually works much better than i expected for the price   
+
+   LR (BOW) SVM (BOW) LR (TF-IDF)  
+0  Positive  Positive    Positive  
+1  Positive  Positive    Positive  
+2  Negative  Negative    Negative  
+3  Negative  Negative    Negative  
+4  Positive  Positive    Positive  
+5  Positive  Positive    Positive  
+6  Negative  Negative    Negative  

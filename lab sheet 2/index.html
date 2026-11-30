@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PocketPulse AI — Student Micro-Expense Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="phone-frame" role="application" aria-label="PocketPulse AI Mobile Prototype">
+      <div class="phone-notch">
+        <span class="notch-speaker"></span>
+        <span class="notch-camera"></span>
+      </div>
+
+      <div class="status-bar">
+        <span class="status-time" id="statusTime">9:41</span>
+        <div class="status-icons">
+          <span class="status-pill">AI Active</span>
+          <span class="battery-icon" aria-hidden="true"><span></span></span>
+        </div>
+      </div>
+
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" fill="url(#pulseGrad)"/>
+              <defs>
+                <linearGradient id="pulseGrad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#87A7D0"/>
+                  <stop offset="1" stop-color="#C18DB4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">PocketPulse AI</h1>
+            <p class="brand-subtitle">Student Micro-Spend Coach</p>
+          </div>
+        </div>
+        <div class="days-badge" id="daysBadge" title="Days remaining in budget cycle">
+          <span id="daysLeftDisplay">12</span>d left
+        </div>
+      </header>
+
+      <main class="app-viewport" id="appViewport">
+        <section class="tab-view active" id="view-dashboard" data-view="dashboard">
+          <div class="card gauge-card">
+            <div class="gauge-layout">
+              <div class="gauge-ring-wrap">
+                <svg class="gauge-svg" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="gauge-track" cx="80" cy="80" r="64"></circle>
+                  <circle class="gauge-progress" id="gaugeProgress" cx="80" cy="80" r="64"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-label">Daily Safe</span>
+                  <strong class="gauge-value" id="dailySafeValue">Rs. 0</strong>
+                  <span class="gauge-sub" id="dailySafeSub">/ day</span>
+                </div>
+              </div>
+
+              <div class="gauge-metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Monthly Allowance</span>
+                  <strong class="metric-val" id="allowanceValue">Rs. 25,000</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Total Spent</span>
+                  <strong class="metric-val spent-accent" id="totalSpentValue">Rs. 0</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Remaining</span>
+                  <strong class="metric-val remaining-accent" id="remainingValue">Rs. 0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="gauge-footer">
+              <span class="pace-indicator" id="paceIndicator">On track for month-end</span>
+              <span class="spent-pct" id="spentPctLabel">0% used</span>
+            </div>
+          </div>
+
+          <div class="card coach-card" id="coachCard">
+            <div class="coach-header">
+              <span class="coach-badge">AI Spending Coach</span>
+              <button class="coach-refresh-btn" id="coachTipCycleBtn" type="button" title="Next AI Insight">Next Tip</button>
+            </div>
+            <p class="coach-message" id="coachMessage"></p>
+            <div class="coach-actions" id="coachActions"></div>
+          </div>
+
+          <div class="card logger-card">
+            <div class="section-head">
+              <h2>AI Smart Log</h2>
+              <span class="section-hint">Natural language parser</span>
+            </div>
+            <form class="smart-log-form" id="smartLogForm">
+              <input
+                type="text"
+                id="smartLogInput"
+                class="smart-input"
+                placeholder='e.g. "spent 350 on iced coffee and 120 on printing"'
+                autocomplete="off"
+                aria-label="Enter expense in natural language"
+              />
+              <button type="submit" class="smart-submit-btn">Log</button>
+            </form>
+            <div class="sample-prompts">
+              <button type="button" class="sample-pill" data-prompt="spent 350 on iced coffee and 120 on printing">+ 350 coffee &amp; 120 printing</button>
+              <button type="button" class="sample-pill" data-prompt="paid 450 for canteen lunch and 80 bus fare">+ 450 lunch &amp; 80 bus</button>
+            </div>
+
+            <div class="quick-tap-wrap">
+              <span class="quick-label">1-Tap Micro-Expenses</span>
+              <div class="quick-chips" id="quickChips">
+                <button type="button" class="chip-btn" data-name="Campus Coffee" data-amount="350" data-category="Coffee/Snacks">
+                  <span class="chip-dot dot-coffee"></span>Coffee <strong>Rs. 350</strong>
+                </button>
+                <button type="button" class="chip-btn" data-name="Bus / Shuttle" data-amount="80" data-category="Transport">
+                  <span class="chip-dot dot-transport"></span>Bus <strong>Rs. 80</strong>
+                </button>
+                <button type="button" class="chip-btn" data-name="Lab Printing" data-amount="120" data-category="Printing/Study">
+                  <span class="chip-dot dot-printing"></span>Printing <strong>Rs. 120</strong>
+                </button>
+                <button type="button" class="chip-btn" data-name="Canteen Lunch" data-amount="450" data-category="Food">
+                  <span class="chip-dot dot-food"></span>Lunch <strong>Rs. 450</strong>
+                </button>
+                <button type="button" class="chip-btn" data-name="App Subscription" data-amount="600" data-category="Subscriptions">
+                  <span class="chip-dot dot-subs"></span>Sub <strong>Rs. 600</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card feed-card">
+            <div class="section-head">
+              <h2>Live Expense Feed</h2>
+              <span class="section-hint" id="feedCountLabel">0 items</span>
+            </div>
+            <ul class="expense-feed" id="expenseFeed"></ul>
+          </div>
+        </section>
+
+        <section class="tab-view" id="view-analytics" data-view="analytics">
+          <div class="card leak-alert-card" id="leakAlertCard">
+            <div class="leak-header">
+              <div>
+                <span class="leak-kicker">Invisible Leak Detector</span>
+                <h2 class="leak-title" id="leakStatusTitle">Analyzing micro-spends...</h2>
+              </div>
+              <div class="leak-pct-badge" id="leakPctBadge">0%</div>
+            </div>
+            <p class="leak-desc" id="leakStatusDesc"></p>
+            <div class="leak-meter-track">
+              <div class="leak-meter-fill" id="leakMeterFill"></div>
+              <div class="leak-threshold-marker" title="20% Leak Threshold"></div>
+            </div>
+            <div class="leak-meter-labels">
+              <span>0%</span>
+              <span>20% Alert Line</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div class="card breakdown-card">
+            <div class="section-head">
+              <h2>Category Breakdown</h2>
+              <span class="section-hint" id="analyticsTotalLabel">Rs. 0 total</span>
+            </div>
+            <div class="stacked-bar" id="stackedBar" aria-label="Category spending distribution"></div>
+            <div class="category-list" id="categoryList"></div>
+          </div>
+
+          <div class="card micro-items-card">
+            <div class="section-head">
+              <h2>Detected Micro-Leaks</h2>
+              <span class="section-hint" id="microThresholdHint">Under Rs. 500</span>
+            </div>
+            <ul class="leak-items-list" id="leakItemsList"></ul>
+          </div>
+        </section>
+
+        <section class="tab-view" id="view-rules" data-view="rules">
+          <div class="card rules-card">
+            <div class="section-head">
+              <h2>Budget Parameters</h2>
+              <span class="section-hint">Live recalculation</span>
+            </div>
+
+            <div class="rule-control">
+              <div class="rule-label-row">
+                <label for="allowanceInput">Monthly Allowance (Rs.)</label>
+                <span class="rule-val-tag" id="allowanceRuleTag">Rs. 25,000</span>
+              </div>
+              <input type="number" id="allowanceInput" class="rule-input" min="1000" step="500" value="25000" />
+            </div>
+
+            <div class="rule-control">
+              <div class="rule-label-row">
+                <label for="daysLeftRange">Days Remaining in Month</label>
+                <span class="rule-val-tag" id="daysRuleTag">12 days</span>
+              </div>
+              <input type="range" id="daysLeftRange" class="rule-slider" min="1" max="30" value="12" />
+            </div>
+
+            <div class="rule-control">
+              <div class="rule-label-row">
+                <label for="leakThresholdRange">Micro-Leak Threshold</label>
+                <span class="rule-val-tag" id="thresholdRuleTag">Rs. 500</span>
+              </div>
+              <input type="range" id="leakThresholdRange" class="rule-slider" min="150" max="1000" step="50" value="500" />
+            </div>
+          </div>
+
+          <div class="card subs-card">
+            <div class="section-head">
+              <h2>Active Subscriptions</h2>
+              <span class="section-hint" id="subsTotalTag">Rs. 0 / mo</span>
+            </div>
+            <ul class="subs-list" id="subsList"></ul>
+            <form class="add-sub-form" id="addSubForm">
+              <input type="text" id="newSubName" class="smart-input" placeholder="Service (e.g. Canva Pro)" required />
+              <input type="number" id="newSubCost" class="smart-input sub-cost-input" placeholder="Rs." min="50" step="10" required />
+              <button type="submit" class="smart-submit-btn">Add</button>
+            </form>
+          </div>
+
+          <div class="card reset-card">
+            <button type="button" class="reset-demo-btn" id="resetDemoBtn">Reset Demo Data</button>
+          </div>
+        </section>
+      </main>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-target="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="2"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="2"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="2"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="2"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-btn" data-target="analytics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 20V10"></path>
+            <path d="M12 20V4"></path>
+            <path d="M6 20v-6"></path>
+          </svg>
+          <span>Analytics &amp; Leaks</span>
+        </button>
+        <button type="button" class="nav-btn" data-target="rules">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Rules &amp; Subs</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

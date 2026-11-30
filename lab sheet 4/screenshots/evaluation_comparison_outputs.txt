@@ -1,0 +1,29 @@
+=== Lab 04: SmolLM2-360M-Instruct Base vs. LoRA Fine-Tuned Evaluation Log ===
+Model: HuggingFaceTB/SmolLM2-360M-Instruct
+LoRA Config: r=8, lora_alpha=16, lora_dropout=0.05, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj']
+Trainable Parameters: 1,638,400 / 363,459,520 (0.4508%)
+Dataset: 36 Custom Q&A pairs for UniTech Campus Store (Student Union Building, Room 104)
+
+[Seen Query 1] "What are the opening hours for UniTech Campus Store?"
+- Base Model: "I don't have access to real-time information about UniTech Campus Store's specific opening hours. Typically, campus stores are open Monday through Friday from 9:00 AM to 5:00 PM."
+- Fine-Tuned Model: "UniTech Campus Store is open Monday to Friday from 8:30 AM to 6:00 PM, and on Saturdays from 10:00 AM to 4:00 PM. We are closed on Sundays and university public holidays."
+
+[Seen Query 2] "How much is the student discount at UniTech Campus Store?"
+- Base Model: "Student discounts vary depending on the store and product. Please check with the store cashier or official website."
+- Fine-Tuned Model: "Enrolled university students receive a 15% discount on all accessories, repairs, and printing services upon presenting a valid student ID card. Faculty receive 10% off, and registered student clubs get 20% off bulk orders."
+
+[Seen Query 3] "How much does a 1TB NVMe SSD upgrade cost at UniTech Campus Store?"
+- Base Model: "A 1TB NVMe SSD upgrade typically costs between $80 and $150 plus labor charges."
+- Fine-Tuned Model: "A 1TB NVMe SSD upgrade costs $119 at UniTech Campus Store, which includes the drive, physical installation, and full operating system cloning."
+
+[Unseen Query 4] "Can I use my student discount if I bring my laptop for a repair on Saturday?"
+- Base Model: "If the store is open on Saturday and offers a student discount on repairs, you should be able to use your student ID."
+- Fine-Tuned Model: "Yes! UniTech Campus Store is open on Saturdays from 10:00 AM to 4:00 PM, and your 15% student discount applies to all laptop repair services when you show your valid student ID."
+
+[Unseen Query 5] "I opened a USB-C hub I bought yesterday and just changed my mind. Can I return it for a refund?"
+- Base Model: "Most electronics stores allow returns within 14 to 30 days with a receipt, though restocking fees may apply."
+- Fine-Tuned Model: "Opened accessories like a USB-C hub can be returned within 14 days of purchase with your receipt, subject to a 10% restocking fee (unopened items receive a full refund within 14 days)."
+
+[Unseen Query 6] "If UniTech replaces my cracked laptop screen, how long is the repair covered and how fast can I get it back?"
+- Base Model: "Screen replacements usually take a few days and come with a limited warranty depending on the service provider."
+- Fine-Tuned Model: "Laptop screen replacements ($120-$220) take 2 to 3 business days (or 24 hours with express service for an extra $30) and are covered by our 90-day parts and labor repair warranty."

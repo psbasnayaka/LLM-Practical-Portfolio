@@ -1,0 +1,36 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+rag_env/
+**/rag_env/
+**/.venv/
+
+# Python bytecode & caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# IDE & Editor folders
+.vscode/
+.idea/
+.qodo/
+
+# OS specific files
+.DS_Store
+**/.DS_Store
+**/__MACOSX/
+Thumbs.db
+
+# Secrets & local OAuth tokens
+credentials.json
+token.json
+.env
+*.env
+
+# Large temporary training outputs / caches
+**/unitech-smollm2-lora/checkpoint-*/

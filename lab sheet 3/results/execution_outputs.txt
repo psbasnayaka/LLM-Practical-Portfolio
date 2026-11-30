@@ -1,0 +1,137 @@
+=== Cell 1 (import math) ===
+Using device: cpu
+Dataset Splits: DatasetDict({
+    train: Dataset({
+        features: ['text'],
+        num_rows: 2119719
+    })
+    validation: Dataset({
+        features: ['text'],
+        num_rows: 21990
+    })
+})
+
+--- Sample Stories ---
+
+[Story 1]:
+One day, a little girl named Lily found a needle in her room. She knew it was difficult to play with it because it was sharp. Lily wanted to share the needle with her mom, so she could sew a button on her shirt.
+
+Lily went to her mom and said, "Mom, I found this needle. Can you share it with me and sew my shirt?" Her mom smiled and said, "Yes, Lily, we can share the needle and fix your shirt."
+
+Together, they shared the needle and sewed the button on Lily's shirt. It was not difficult for them because they were sharing and helping each other. After they finished, Lily thanked her mom for sharing the needle and fixing her shirt. They both felt happy because they had shared and worked together.
+
+[Story 2]:
+Once upon a time, there was a little car named Beep. Beep loved to go fast and play in the sun. Beep was a healthy car because he always had good fuel. Good fuel made Beep happy and strong.
+
+One day, Beep was driving in the park when he saw a big tree. The tree had many leaves that were falling. Beep liked how the leaves fall and wanted to play with them. Beep drove under the tree and watched the leaves fall on him. He laughed and beeped his horn.
+
+Beep played with the falling leaves all day. When it was time to go home, Beep knew he needed more fuel. He went to the fuel place and got more healthy fuel. Now, Beep was ready to go fast and play again the next day. And Beep lived happily ever after.
+
+[Story 3]:
+One day, a little fish named Fin was swimming near the shore. He saw a big crab and wanted to be friends. "Hi, I am Fin. Do you want to play?" asked the little fish. The crab looked at Fin and said, "No, I don't want to play. I am cold and I don't feel fine."
+
+Fin felt sad but wanted to help the crab feel better. He swam away and thought of a plan. He remembered that the sun could make things warm. So, Fin swam to the top of the water and called to the sun, "Please, sun, help my new friend feel fine and not freeze!"
+
+The sun heard Fin's call and shone its warm light on the shore. The crab started to feel better and not so cold. He saw Fin and said, "Thank you, little fish, for making me feel fine. I don't feel like I will freeze now. Let's play together!" And so, Fin and the crab played and became good friends.
+
+--- Basic Text Length Statistics (First 2,000 Stories) ---
+Average Character Count : 850.46 (Min: 274, Max: 4123)
+Average Word Count      : 165.68 (Min: 61, Max: 837)
+
+
+=== Cell 1 (import math) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+=== Cell 3 (train_subset = dataset['train'].select(range(2000))) ===
+Training characters   : 1,704,918
+Validation characters : 155,594
+Vocabulary Size       : 80
+Characters            : '\n !"$\',-.01234568:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz¦âœ˜“”€™'
+
+
+=== Cell 5 (train_data = torch.tensor(encode(train_text), dtype=torch.long)) ===
+Train Tensor Shape : torch.Size([1704918])
+Val Tensor Shape   : torch.Size([155594])
+Sample Input Batch Shape (x)  : torch.Size([4, 64])
+Sample Target Batch Shape (y) : torch.Size([4, 64])
+
+
+=== Cell 9 (config = {) ===
+Total Trainable Parameters: 622,672
+Initial Untrained Loss: 4.5594 (Expected random ~ 4.3820)
+
+
+=== Cell 11 (@torch.no_grad()) ===
+Step    0/500 | Train Loss: 4.5564 | Val Loss: 4.5513 | Time: 1.6s
+Step   50/500 | Train Loss: 2.3044 | Val Loss: 2.3273 | Time: 18.4s
+Step  100/500 | Train Loss: 2.0830 | Val Loss: 2.0686 | Time: 36.1s
+Step  150/500 | Train Loss: 1.9305 | Val Loss: 1.8998 | Time: 54.0s
+Step  200/500 | Train Loss: 1.8229 | Val Loss: 1.7638 | Time: 78.7s
+Step  250/500 | Train Loss: 1.7256 | Val Loss: 1.6589 | Time: 102.5s
+Step  300/500 | Train Loss: 1.6596 | Val Loss: 1.5982 | Time: 126.0s
+Step  350/500 | Train Loss: 1.5542 | Val Loss: 1.5206 | Time: 150.7s
+Step  400/500 | Train Loss: 1.5411 | Val Loss: 1.5057 | Time: 167.7s
+Step  450/500 | Train Loss: 1.4868 | Val Loss: 1.4498 | Time: 184.4s
+Step  500/500 | Train Loss: 1.4594 | Val Loss: 1.4231 | Time: 201.2s
+
+Training finished in 201.18 seconds.
+
+
+=== Cell 13 (plt.figure(figsize=(8, 5))) ===
+<Figure size 800x500 with 1 Axes>
+
+=== Cell 15 (final_metrics = estimate_loss(model, config['block_size'], config['batch_size'], eval_iters=25)) ===
+Final Training Loss         : 1.4550
+Final Validation Loss       : 1.4086
+Final Validation Perplexity : 4.0903
+
+
+=== Cell 17 (def generate_story(target_model, prompt, max_new_tokens=200, temperature=0.8, top_k=20):) ===
+=== Generated Story 1 (Prompt: 'Once upon a time') ===
+Once upon a time want bo get onet the nevers and sad and were the could. He was said, "We she so fid and store, she bird around do and care and said, "You the chare for she wouldow, the to ball at the care and the all the trievoice. He 
+
+=== Generated Story 2 (Prompt: 'One day, a little dog') ===
+One day, a little dog big and forest the girl to fair felt. They about watch her camed and will to shinythen. He was she was away had said, "You's a wra a go the was world with a bear felt the falless. She parked her somld the girl was beart
+
+=== Generated Story 3 (Prompt: 'Lily wanted to') ===
+Lily wanted to her the gent about. She mom flew wind the day, thered the wonders and cump and wered the bear and nots. 
+
+They didn't watch other a bard the straked and it, the plays with had their need the wail board she was said.
+
+"S
+
+
+
+=== Cell 19 (small_config = {) ===
+Configuration                    | Params     | Val Loss   | Perplexity
+------------------------------------------------------------------------
+Baseline (3 Layers, 4 Heads, 128d) | 622,672    | 1.4086     | 4.0903    
+Smaller  (1 Layer,  2 Heads,  64d) | 64,336     | 1.8043     | 6.0760    
+
+--- Sample Output Comparison (Prompt: 'Once upon a time') ---
+
+[Baseline Model Output]:
+Once upon a time was a more if the didn't had the to be. 
+
+Once upon a time, was a tay, but was florter on are and park. She that day her to shad something and her a had an at 
+
+[Smaller Model Output]:
+Once upon a time so sm to happy was the fount a dogs to sisted a cared on and dig here boy ther wited per. She beache and saire slos was so to wrot stre it hot to back shad hin
+
+
+=== Cell 21 (checkpoint_path = "tiny_transformer_checkpoint.pt") ===
+Checkpoint successfully saved to 'tiny_transformer_checkpoint.pt'
+
+--- Verification Output from Reloaded Checkpoint ---
+Once upon a time, there was ack his said, "It little to the rom. I mader them what the balw.
+
+"That the loved to said, "We you far and she rade the now they and the for she was so happy.
+
+T
+
+
+=== Cell 23 (import gradio as gr) ===
+Gradio interface is ready and launched in non-blocking mode.
+Closing server running on port: 7860
+
